@@ -32,6 +32,16 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+app.MapGet("/", () => "API is running!");
+
+app.MapGet("/api/hello", () =>
+{
+    return Results.Ok(new
+    {
+        message = "Hello from .NET 10 API",
+        timestamp = DateTime.UtcNow
+    });
+});
 
 app.Run();
 
